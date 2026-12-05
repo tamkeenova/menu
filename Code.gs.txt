@@ -1,0 +1,331 @@
+/**
+ * منيو دار ضباط المدفعية — Apps Script backend
+ * Web app: execute as owner (tamkeenova@gmail.com), access: anyone.
+ * Actions: menu | login | admin | saveItem | deleteItem | saveSection | upload | team | settings | setup
+ */
+var SS_KEY = 'SS_ID', FOLDER_KEY = 'IMG_FOLDER', PW_KEY = 'pw_hash', TOK_KEY = 'tokens';
+var H_ITEMS = ['id', 'sec', 'name', 'desc', 'p', 'p2', 'sort'];
+var H_SECT = ['id', 'title', 'cols', 'img', 'sort'];
+var TOKEN_HOURS = 12, MAX_FAILS = 8, FAIL_WINDOW_MIN = 15;
+
+function doGet(e) { return route_(e, 'GET'); }
+function doPost(e) { return route_(e, 'POST'); }
+
+function route_(e, method) {
+  var p = (e && e.parameter) || {}, cb = p.callback, body = {};
+  if (method === 'POST' && e.postData && e.postData.contents) {
+    try { body = JSON.parse(e.postData.contents); } catch (err) { body = {}; }
+  }
+  var action = p.action || body.action;
+  try {
+    var data;
+    if (action === 'menu') data = apiMenu_();
+    else if (action === 'login') data = apiLogin_(body.email, body.password);
+    else if (action === 'admin') data = apiAdmin_(body.token || p.token);
+    else if (action === 'saveItem') data = apiSaveItem_(body.token, body.item);
+    else if (action === 'deleteItem') data = apiDeleteItem_(body.token, body.id);
+    else if (action === 'saveSection') data = apiSaveSection_(body.token, body.section);
+    else if (action === 'upload') data = apiUpload_(body.token, body.name, body.data);
+    else if (action === 'team') data = apiTeam_(body.token, body.op, body.email);
+    else if (action === 'settings') data = apiSettings_(body.token, body.patch);
+    else if (action === 'setup') data = apiSetup_(body.email, body.password, body.seed);
+    else throw new Error('طلب غير معروف');
+    return out_({ ok: true, data: data }, cb);
+  } catch (err) {
+    return out_({ ok: false, error: String((err && err.message) || err) }, cb);
+  }
+}
+
+function out_(obj, cb) {
+  if (cb) {
+    return ContentService.createTextOutput(cb + '(' + JSON.stringify(obj) + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- storage ---------- */
+function props_() { return PropertiesService.getScriptProperties(); }
+
+function book_() {
+  var id = props_().getProperty(SS_KEY);
+  if (!id) return null;
+  return SpreadsheetApp.openById(id);
+}
+
+function sheet_(name, headers) {
+  var ss = book_(), sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function rows_(name, headers) {
+  var sh = sheet_(name, headers);
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var vals = sh.getRange(2, 1, last - 1, headers.length).getValues();
+  return vals.filter(function (r) { return String(r[0]).length > 0; });
+}
+
+function toObj_(headers, r) {
+  var o = {};
+  for (var i = 0; i < headers.length; i++) o[headers[i]] = r[i] === '' || r[i] === null ? '' : r[i];
+  return o;
+}
+
+function num_(v) { return v === '' || v === null || v === undefined ? '' : Number(v); }
+
+/* ---------- public menu ---------- */
+function apiMenu_() {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get('menu');
+  if (hit) return JSON.parse(hit);
+  var ss = book_();
+  if (!ss) return { configured: false, sections: [], items: [], settings: {} };
+
+  var secs = rows_('Sections', H_SECT).map(function (r) { return toObj_(H_SECT, r); })
+    .sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); })
+    .map(function (s) {
+      return { id: String(s.id), title: String(s.title), img: String(s.img || ''), cols: String(s.cols || '').split('|').filter(String) };
+    });
+
+  var items = rows_('Items', H_ITEMS).map(function (r) { return toObj_(H_ITEMS, r); })
+    .sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); })
+    .map(function (i) {
+      var o = { id: String(i.id), s: String(i.sec), n: String(i.name), p: num_(i.p) };
+      if (i.p2 !== '') o.p2 = num_(i.p2);
+      if (i.desc) o.d = String(i.desc);
+      return o;
+    });
+
+  var settings = apiSettingsMap_();
+  var data = { configured: true, sections: secs, items: items, settings: settings };
+  try { cache.put('menu', JSON.stringify(data), 120); } catch (e) {}
+  return data;
+}
+
+function apiSettingsMap_() {
+  var out = {};
+  rows_('Settings', ['key', 'value']).forEach(function (r) { out[String(r[0])] = String(r[1]); });
+  return out;
+}
+
+/* ---------- auth ---------- */
+function hash_(pw) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'dms:' + String(pw))
+    .map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
+}
+
+function teamList_() {
+  return rows_('Team', ['email', 'added']).map(function (r) { return String(r[0]).trim().toLowerCase(); });
+}
+
+function apiLogin_(email, password) {
+  email = String(email || '').trim().toLowerCase();
+  password = String(password || '').trim();
+  if (!email || !password) throw new Error('أدخل البريد وكلمة المرور');
+  if (teamList_().indexOf(email) < 0) throw new Error('هذا البريد غير مصرح له بالدخول');
+
+  var p = props_();
+  var fk = 'fail_' + email.replace(/[^a-z0-9]/g, '');
+  var fails = JSON.parse(p.getProperty(fk) || '{"n":0,"t":0}');
+  var now = Date.now();
+  if (fails.n >= MAX_FAILS && now - fails.t < FAIL_WINDOW_MIN * 60000) {
+    throw new Error('محاولات كثيرة. جرّب بعد ' + Math.ceil((FAIL_WINDOW_MIN * 60000 - (now - fails.t)) / 60000) + ' دقيقة');
+  }
+  if (now - fails.t > FAIL_WINDOW_MIN * 60000) fails = { n: 0, t: now };
+
+  if (hash_(password) !== p.getProperty(PW_KEY)) {
+    fails.n++; fails.t = now;
+    p.setProperty(fk, JSON.stringify(fails));
+    throw new Error('كلمة المرور غير صحيحة');
+  }
+  p.deleteProperty(fk);
+
+  var tokens = JSON.parse(p.getProperty(TOK_KEY) || '{}');
+  var t = Utilities.getUuid().replace(/-/g, '');
+  tokens[t] = { e: email, exp: now + TOKEN_HOURS * 3600000 };
+  Object.keys(tokens).forEach(function (k) { if (tokens[k].exp < now) delete tokens[k]; });
+  p.setProperty(TOK_KEY, JSON.stringify(tokens));
+  return { token: t, email: email };
+}
+
+function who_(token) {
+  token = String(token || '');
+  if (!token) throw new Error('الجلسة انتهت. سجّل الدخول مرة أخرى');
+  var tokens = JSON.parse(props_().getProperty(TOK_KEY) || '{}');
+  var rec = tokens[token];
+  if (!rec || rec.exp < Date.now()) throw new Error('الجلسة انتهت. سجّل الدخول مرة أخرى');
+  return rec.e;
+}
+
+/* ---------- setup (once) ---------- */
+function apiSetup_(email, password, seed) {
+  var p = props_();
+  if (p.getProperty(PW_KEY)) throw new Error('النظام مُهيّأ بالفعل');
+  email = String(email || '').trim().toLowerCase();
+  password = String(password || '').trim();
+  if (!email || password.length < 6) throw new Error('بيانات الإعداد غير مكتملة');
+
+  var ss = SpreadsheetApp.create('منيو دار ضباط المدفعية — البيانات');
+  p.setProperty(SS_KEY, ss.getId());
+
+  sheet_('Sections', H_SECT);
+  sheet_('Items', H_ITEMS);
+  sheet_('Settings', ['key', 'value']);
+  sheet_('Team', ['email', 'added']);
+
+  var secs = (seed && seed.sections) || [];
+  var items = (seed && seed.items) || [];
+  if (secs.length) {
+    var sr = secs.map(function (s, i) { return [s.id, s.title, (s.cols || []).join('|'), s.img || '', i + 1]; });
+    sheet_('Sections', H_SECT).getRange(2, 1, sr.length, H_SECT.length).setValues(sr);
+  }
+  if (items.length) {
+    var ir = items.map(function (it, i) { return [it.id, it.s, it.n, it.d || '', it.p, it.p2 != null ? it.p2 : '', i + 1]; });
+    sheet_('Items', H_ITEMS).getRange(2, 1, ir.length, H_ITEMS.length).setValues(ir);
+  }
+  var h = (seed && seed.hotel) || {};
+  var set = [
+    ['name', h.name || 'دار ضباط المدفعية'],
+    ['service', h.service || 'يُضاف ١٢٪ خدمة'],
+    ['lastOrder', h.lastOrder || 'آخر موعد لتقديم الطلبات ١١ مساءً'],
+    ['prep', h.prep || 'تحضير الوجبات يتراوح من ٢٠ - ٢٥ دقيقة'],
+    ['phone', h.phone || ''],
+    ['whatsapp', h.whatsapp || ''],
+    ['updated', Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy/MM/dd')]
+  ];
+  sheet_('Settings', ['key', 'value']).getRange(2, 1, set.length, 2).setValues(set);
+  sheet_('Team', ['email', 'added']).getRange(2, 1, 1, 2).setValues([[email, new Date()]]);
+
+  p.setProperty(PW_KEY, hash_(password));
+  return { ok: true, sheet: ss.getUrl(), email: email };
+}
+
+/* ---------- admin ---------- */
+function apiAdmin_(token) {
+  who_(token);
+  return { sections: apiMenu_().sections, items: apiMenu_().items, settings: apiSettingsMap_(), team: teamList_() };
+}
+
+function clearCache_() { try { CacheService.getScriptCache().remove('menu'); } catch (e) {} }
+
+function apiSaveItem_(token, item) {
+  who_(token);
+  if (!item || !item.sec) throw new Error('بيانات الصنف ناقصة');
+  var sh = sheet_('Items', H_ITEMS);
+  var rows = rows_('Items', H_ITEMS);
+  var id = String(item.id || '');
+  var name = String(item.name || '').trim();
+  var price = item.p === '' || item.p == null ? '' : Number(item.p);
+  if (!name) throw new Error('اسم الصنف مطلوب');
+  if (price === '' || isNaN(price) || price < 0) throw new Error('السعر غير صحيح');
+  var p2 = item.p2 === '' || item.p2 == null ? '' : Number(item.p2);
+  var desc = String(item.desc || '').trim();
+
+  if (id) {
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i][0]) === id) {
+        sh.getRange(i + 2, 1, 1, H_ITEMS.length).setValues([[id, item.sec, name, desc, price, p2, rows[i][6] || 0]]);
+        clearCache_();
+        return { id: id, saved: true };
+      }
+    }
+    throw new Error('الصنف غير موجود');
+  }
+  id = 'i' + Date.now();
+  sh.appendRow([id, item.sec, name, desc, price, p2, rows.length + 1]);
+  clearCache_();
+  return { id: id, saved: true };
+}
+
+function apiDeleteItem_(token, id) {
+  who_(token);
+  var sh = sheet_('Items', H_ITEMS);
+  var rows = rows_('Items', H_ITEMS);
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]) === String(id)) {
+      sh.deleteRow(i + 2);
+      clearCache_();
+      return { deleted: true };
+    }
+  }
+  throw new Error('الصنف غير موجود');
+}
+
+function apiSaveSection_(token, s) {
+  who_(token);
+  if (!s || !s.id) throw new Error('بيانات القسم ناقصة');
+  var sh = sheet_('Sections', H_SECT);
+  var rows = rows_('Sections', H_SECT);
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]) === String(s.id)) {
+      var cols = Array.isArray(s.cols) ? s.cols.join('|') : String(s.cols || rows[i][2] || '');
+      sh.getRange(i + 2, 1, 1, H_SECT.length).setValues([[s.id, s.title || rows[i][1], cols, s.img != null ? s.img : rows[i][3], rows[i][4] || i + 1]]);
+      clearCache_();
+      return { id: s.id, saved: true };
+    }
+  }
+  throw new Error('القسم غير موجود');
+}
+
+function apiUpload_(token, name, dataUrl) {
+  who_(token);
+  if (!dataUrl || String(dataUrl).indexOf('base64,') < 0) throw new Error('الملف غير صالح');
+  var parts = String(dataUrl).split('base64,');
+  var bytes = Utilities.base64Decode(parts[1]);
+  var mime = (parts[0].match(/data:([^;]+)/) || [, 'image/jpeg'])[1];
+  var p = props_();
+  var fid = p.getProperty(FOLDER_KEY);
+  var folder = fid ? DriveApp.getFolderById(fid) : null;
+  if (!folder) {
+    var it = DriveApp.createFolder('منيو — صور');
+    p.setProperty(FOLDER_KEY, it.getId());
+    folder = it;
+  }
+  var blob = Utilities.newBlob(bytes, mime, String(name || ('img-' + Date.now() + '.jpg')));
+  var file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return { id: file.getId(), url: 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1200' };
+}
+
+function apiTeam_(token, op, email) {
+  var me = who_(token);
+  email = String(email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('البريد غير صحيح');
+  var sh = sheet_('Team', ['email', 'added']);
+  var rows = rows_('Team', ['email', 'added']);
+  if (op === 'add') {
+    if (teamList_().indexOf(email) >= 0) throw new Error('البريد موجود بالفعل');
+    sh.appendRow([email, new Date()]);
+  } else if (op === 'remove') {
+    if (email === me) throw new Error('لا يمكنك حذف حسابك');
+    var found = false;
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i][0]).trim().toLowerCase() === email) { sh.deleteRow(i + 2); found = true; break; }
+    }
+    if (!found) throw new Error('البريد غير موجود');
+  } else throw new Error('عملية غير معروفة');
+  return { team: teamList_() };
+}
+
+function apiSettings_(token, patch) {
+  who_(token);
+  var sh = sheet_('Settings', ['key', 'value']);
+  var rows = rows_('Settings', ['key', 'value']);
+  Object.keys(patch || {}).forEach(function (k) {
+    var val = String(patch[k] == null ? '' : patch[k]);
+    var done = false;
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i][0]) === k) { sh.getRange(i + 2, 2).setValue(val); done = true; break; }
+    }
+    if (!done) sh.appendRow([k, val]);
+  });
+  sh.appendRow(['updated', Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy/MM/dd')]);
+  clearCache_();
+  return { settings: apiSettingsMap_() };
+}
