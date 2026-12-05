@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17110c">
+<title>دار ضباط المدفعية — قائمة الطعام</title>
+<meta name="description" content="قائمة طعام دار ضباط المدفعية: الإفطار، السندوتشات، البيتزا، المشويات والأطباق الرئيسية بالأسعار.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="almarai-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="almarai-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Almarai;font-style:normal;font-weight:400;font-display:swap;src:url(almarai-400-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E,U+2010-2011}
+@font-face{font-family:Almarai;font-style:normal;font-weight:700;font-display:swap;src:url(almarai-700-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E,U+2010-2011}
+
+:root{
+  --cream:#f8efdd;
+  --cream-2:#fdf6e8;
+  --sand:#f0e0c2;
+  --maroon:#6b1d2a;
+  --maroon-deep:#4a1119;
+  --maroon-soft:#8b3a45;
+  --gold:#c9a227;
+  --gold-2:#e6c76a;
+  --ink:#3a2320;
+  --muted:#7c5a4e;
+  --dark:#17110c;
+  --line:rgba(107,29,42,.22);
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Almarai,system-ui,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--cream) url(pattern.jpg) center top/cover no-repeat;
+  opacity:.17}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,239,221,.35),rgba(248,239,221,.7))}
+
+/* ---------- header ---------- */
+.hero{
+  position:relative;text-align:center;
+  background:
+    radial-gradient(120% 90% at 50% 0%,#2a1f16 0%,#17110c 60%,#100c08 100%);
+  color:#f3e6c8;
+  padding:26px 20px 22px;
+  border-bottom:1px solid rgba(201,162,39,.55);
+  box-shadow:0 1px 0 rgba(0,0,0,.25),0 10px 30px rgba(23,17,12,.18);
+  overflow:hidden;
+}
+.hero:before{content:"";position:absolute;inset:0;
+  background:url(pattern.jpg) center/cover;opacity:.07;filter:brightness(.4)}
+.hero .mark{position:relative;width:96px;height:96px;display:block;margin:0 auto 10px;
+  filter:drop-shadow(0 6px 18px rgba(201,162,39,.28))}
+.hero h1{position:relative;margin:0;font-size:27px;line-height:1.25;font-weight:700;
+  background:linear-gradient(180deg,#f6e3a4,#d8b44a 55%,#b8912f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.5px}
+.hero .rule{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 8px;max-width:220px}
+.hero .rule span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,162,39,.8),transparent)}
+.hero .rule i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.hero .sub{position:relative;margin:0;font-size:12px;letter-spacing:.42em;color:#cdb894;text-transform:uppercase}
+
+/* ---------- category bar ---------- */
+.cats{position:sticky;top:0;z-index:30;background:rgba(248,239,221,.96);
+  backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);box-shadow:0 6px 14px rgba(74,17,25,.05)}
+.cats .scroller{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.cats .scroller::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid rgba(107,29,42,.3);background:transparent;color:var(--maroon);
+  font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;white-space:nowrap;
+  transition:background .18s,color .18s,border-color .18s}
+.chip[aria-current="true"]{background:var(--maroon);border-color:var(--maroon);color:#fdf6e8}
+.chip:active{transform:scale(.97)}
+
+/* ---------- sections ---------- */
+main{padding:6px 16px 30px;max-width:760px;margin:0 auto}
+.sec{padding:26px 0 6px;scroll-margin-top:64px}
+.sec-head{text-align:center;margin:0 0 14px}
+.sec-head h2{margin:0;font-size:22px;font-weight:700;color:var(--maroon);letter-spacing:.5px}
+.orn{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px auto 0;max-width:190px}
+.orn span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.orn i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 3px rgba(201,162,39,.12)}
+.note{margin:8px 0 0;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.photo{margin:0 0 16px;border-radius:var(--r);overflow:hidden;
+  border:4px solid var(--cream-2);box-shadow:0 6px 18px rgba(74,17,25,.12);background:var(--sand)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ul.items{list-style:none;margin:0;padding:0}
+.item{padding:9px 0;border-bottom:1px dotted rgba(107,29,42,.16)}
+.item:last-child{border-bottom:0}
+.line{display:flex;align-items:baseline;gap:7px}
+.nm{font-weight:700;font-size:15.5px;color:var(--maroon);line-height:1.45}
+.lead{flex:1 1 auto;min-width:14px;border-bottom:1.5px dotted rgba(107,29,42,.38);transform:translateY(-4px)}
+.pr{font-weight:700;font-size:15px;color:var(--maroon-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr small{font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.ds{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:92%}
+.item[hidden]{display:none}
+
+/* ---------- footer ---------- */
+footer{margin:26px 0 0;padding:22px 16px calc(30px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(240,224,194,.35),rgba(240,224,194,.7));
+  border-top:1px solid var(--line);text-align:center}
+footer .notes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;
+  font-size:12px;color:var(--maroon);max-width:640px;margin:0 auto}
+footer .notes b{font-weight:400;color:var(--muted);font-size:10px}
+footer .brand{margin:14px auto 0;font-size:12px;color:var(--muted);letter-spacing:.18em}
+footer .brand strong{color:var(--maroon);font-weight:700;letter-spacing:0}
+.updated{margin:8px 0 0;font-size:10.5px;color:#9a7f74}
+
+/* ---------- call bar ---------- */
+.actions{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;gap:10px;justify-content:center;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(248,239,221,0),rgba(248,239,221,.96) 45%);}
+.actions a{flex:1 1 0;max-width:230px;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14.5px;
+  background:var(--maroon);color:#fdf6e8;box-shadow:0 8px 20px rgba(74,17,25,.25)}
+.actions a.wa{background:#1f7a4d;box-shadow:0 8px 20px rgba(31,122,77,.25)}
+.actions svg{width:18px;height:18px;fill:currentColor}
+body.has-actions{padding-bottom:78px}
+
+.skel{height:12px;border-radius:6px;background:linear-gradient(90deg,#efe2c9,#f7edda,#efe2c9);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
+@media (min-width:700px){
+  .hero h1{font-size:32px}.hero .mark{width:112px;height:112px}
+  main{padding-inline:22px}
+  .sec-head h2{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="hero">
+  <img class="mark" src="logo-mark.png" width="96" height="96" alt="شعار دار ضباط المدفعية">
+  <h1 id="hName">دار ضباط المدفعية</h1>
+  <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+  <p class="sub">قائمة الطعام</p>
+</header>
+
+<nav class="cats" aria-label="أقسام المنيو">
+  <div class="scroller" id="cats"></div>
+</nav>
+
+<main id="menu" aria-live="polite"></main>
+
+<footer>
+  <div class="notes" id="notes"></div>
+  <p class="brand">دار ضباط المدفعية</p>
+  <p class="updated" id="updated"></p>
+</footer>
+
+<div class="actions" id="actions" hidden></div>
+
+<script>
+window.__SEED__ = {"hotel":{"name":"دار ضباط المدفعية","tagline":"قائمة الطعام","service":"يُضاف ١٢٪ خدمة","lastOrder":"آخر موعد لتقديم الطلبات ١١ مساءً","prep":"تحضير الوجبات يتراوح من ٢٠ - ٢٥ دقيقة","currency":"ج.م","phone":"","whatsapp":""},"sections":[{"id":"breakfast","title":"الإفطــــار","img":"breakfast"},{"id":"sandwiches","title":"السندوتشات","img":"sandwiches"},{"id":"pizza","title":"البيتـــزا","img":"pizza","cols":["صغرى","كبري"]},{"id":"pasta","title":"العجــائــــن","img":"pasta"},{"id":"salads","title":"السلطات","img":"salads"},{"id":"premium","title":"السلطات المميزة","img":"premium"},{"id":"soups","title":"الحســــــاء","img":"soups"},{"id":"appetizers","title":"المقبــــلات","img":"appetizers"},{"id":"grills","title":"المشــويــــات","img":"grills"},{"id":"shaways","title":"شـــوايـــات","img":"shaways"},{"id":"mains","title":"الأطباق الرئيسية","img":"mains"},{"id":"tagines","title":"الطواجـــن","img":"tagines"},{"id":"fish","title":"الأســـمــاك","img":"fish"},{"id":"hot","title":"المشروبات الساخنة","img":"hot"},{"id":"cold","title":"المشروبات الباردة","img":"cold"},{"id":"dessert","title":"الحلـــو","img":"dessert"}],"items":[{"id":"b1","s":"breakfast","n":"فول بالزبدة","p":25},{"id":"b2","s":"breakfast","n":"فول بالزيت","p":20},{"id":"b3","s":"breakfast","n":"شوربة عدس بالشعرية","p":25},{"id":"b4","s":"breakfast","n":"جبنة مشكل","p":50},{"id":"b5","s":"breakfast","n":"جبنة بيضاء","p":15},{"id":"b6","s":"breakfast","n":"جبنة بالطماطم","p":20},{"id":"b7","s":"breakfast","n":"جبنة رومى","p":35},{"id":"b8","s":"breakfast","n":"جبنة نستو","p":15},{"id":"b9","s":"breakfast","n":"شريحة جبنة ريكفورد","p":80},{"id":"b10","s":"breakfast","n":"بيض مسلوق (٢ بيضة)","p":15},{"id":"b11","s":"breakfast","n":"بيض أومليت (٢ بيضة)","p":20},{"id":"b12","s":"breakfast","n":"شكشوكة","p":30},{"id":"b13","s":"breakfast","n":"طلب بوم فريت","p":30},{"id":"b14","s":"breakfast","n":"زبادى بالعسل","p":20},{"id":"b15","s":"breakfast","n":"طلب طعمية","p":8},{"id":"b16","s":"breakfast","n":"سندوتش طعمية","p":8},{"id":"b17","s":"breakfast","n":"سندوتش جبنة بيضاء","p":15},{"id":"b18","s":"breakfast","n":"سندوتش جبنة رومى","p":35},{"id":"b19","s":"breakfast","n":"سندوتش بيض مسلوق","p":15},{"id":"b20","s":"breakfast","n":"سندوتش بيض أومليت","p":20},{"id":"b21","s":"breakfast","n":"سندوتش بطاطس","p":30},{"id":"b22","s":"breakfast","n":"طلب عيش","p":8},{"id":"s1","s":"sandwiches","n":"سندوتش كفته مشوى","p":80,"d":"عيش فرنساوى - كابوتشى - صوص الطحينة والبقدونس - بوم فريت - مخلل - كاتشب"},{"id":"s2","s":"sandwiches","n":"سندوتش فراخ بانيه","p":80,"d":"عيش فرنساوى - شرائح بانيه متبلة - كابوتشى - مايونيز - بوم فريت - مخلل - كاتشب"},{"id":"s3","s":"sandwiches","n":"سندوتش شيش طاووق","p":80,"d":"عيش فرنساوى - قطع دجاج شيش طاووق بالخلطة السرية - كابوتشى - خضار باربكو - صوص الطحينة والبقدونس - بوم فريت - مخلل - كاتشب"},{"id":"s4","s":"sandwiches","n":"سندوتش فراخ مشوى","p":80,"d":"عيش فرنساوى - شرائح من الدجاج المشوى بصوص الباربكو - بوم فريت - مخلل - كاتشب"},{"id":"s5","s":"sandwiches","n":"سندوتش فاهيتا فراخ","p":80,"d":"عيش فرنساوى - شرائح من الدجاج المشوى بصوص الباربكو - بوم فريت - مخلل - كاتشب"},{"id":"s6","s":"sandwiches","n":"ساندوتش اسكالوب بانيه","p":120,"d":"عيش فرنساوى - شرائح لحم البتلو المتبل - كابوتشى - مايونيز - بوم فريت - مخلل - كاتشب"},{"id":"s7","s":"sandwiches","n":"ساندوتش كبدة إسكندرانى","p":40,"d":"عيش فرنساوى - شرائح كبدة - شرائح بصل - فلفل أخضر"},{"id":"s8","s":"sandwiches","n":"ساندوتش كفته فراخ","p":80,"d":"عيش فرنساوى - كفته فراخ - صوص طحينة - بقدونس - بوم فريت - مخلل - كاتشب"},{"id":"s9","s":"sandwiches","n":"ساندوتش تشكن فاليت","p":80,"d":"عيش فرنساوى - صدور فراخ جوليان بالبقدونس - صوص طحينة - بوم فريت - مخلل - كاتشب"},{"id":"s10","s":"sandwiches","n":"ساندوتش كاليامرى","p":120,"d":"عيش فرنساوى - شرائح كاليامرى متبلة - صوص طحينة - بقدونس - بوم فريت - مخلل - كاتشب"},{"id":"s11","s":"sandwiches","n":"ساندوتش هريو","p":200,"d":"عيش فرنساوى - جمبرى بانيه - قطع سمك فيليه - حلقات كاليامرى - صوص طحينة - بقدونس - بوم فريت - مخلل - كاتشب"},{"id":"s12","s":"sandwiches","n":"ساندوتش جمبرى","p":180,"d":"عيش فرنساوى - جمبرى بانيه - صوص طحينة - بقدونس - بوم فريت - مخلل - كاتشب"},{"id":"pz1","s":"pizza","n":"بيتزا تونة","p":90,"p2":130,"d":"تونة - صلصة - فلفل - طماطم - جبنة موتزاريلا"},{"id":"pz2","s":"pizza","n":"بيتزا خضروات","p":70,"p2":100,"d":"خضروات - مشروم - صلصة - فلفل - طماطم - جبنة موتزاريلا"},{"id":"pz3","s":"pizza","n":"بيتزا جمبرى","p":180,"p2":220,"d":"جمبرى - صلصة - فلفل - طماطم - جبنة موتزاريلا"},{"id":"pz4","s":"pizza","n":"بيتزا مارجريتا","p":65,"p2":100,"d":"جبنة - صلصة"},{"id":"pz5","s":"pizza","n":"بيتزا إسبايس","p":75,"p2":110,"d":"فراخ - صلصة - مشروم - فلفل - شطة - جبنة موتزاريلا"},{"id":"pz6","s":"pizza","n":"بيتزا سى فوود","p":180,"p2":220,"d":"جمبرى - سمك فيليه - كاليامرى - صلصة - فلفل - سالمى - جبنة موتزاريلا"},{"id":"pz7","s":"pizza","n":"بيتزا سوبر سوبريم","p":95,"p2":130,"d":"لحم مفروم - صلصة - فلفل - سالمى - جبنة موتزاريلا"},{"id":"pz8","s":"pizza","n":"بيتزا سالمى مدخن","p":95,"p2":130,"d":"سالمى - صلصة - فلفل - طماطم - جبنة موتزاريلا"},{"id":"pz9","s":"pizza","n":"بيتزا تشكن روستو","p":95,"p2":130,"d":"فراخ - صلصة - فلفل - طماطم - جبنة موتزاريلا"},{"id":"pz10","s":"pizza","n":"بيتزا هوت دوج","p":70,"p2":100,"d":"فراخ - صلصة - فلفل - طماطم - جبنة موتزاريلا"},{"id":"pa1","s":"pasta","n":"مكرونة فرن باللحمة","p":45},{"id":"pa2","s":"pasta","n":"مكرونة أسباجتى باللحم المفروم","p":45},{"id":"pa3","s":"pasta","n":"مكرونة وايت صوص","p":60},{"id":"pa4","s":"pasta","n":"مكرونة وايت صوص بالجمبرى","p":140},{"id":"pa5","s":"pasta","n":"مكرونة وايت صوص بالفراخ","p":70},{"id":"pa6","s":"pasta","n":"مكرونة نابوليتا","p":60},{"id":"pa7","s":"pasta","n":"مكرونة بالكبدة","p":40},{"id":"pa8","s":"pasta","n":"مكرونة بنا تشيكن","p":45},{"id":"pa9","s":"pasta","n":"أرز سادة","p":20},{"id":"pa10","s":"pasta","n":"أرز بالشعرية","p":25},{"id":"pa11","s":"pasta","n":"أرز إسبانيولى","p":30},{"id":"pa12","s":"pasta","n":"أرز بالخلطة","p":30},{"id":"pa13","s":"pasta","n":"أرز بالكبدة","p":30},{"id":"sl1","s":"salads","n":"سلطة خضراء","p":25,"d":"شرائح فلفل ألوان - شرائح خيار - شرائح طماطم - كابوتشى"},{"id":"sl2","s":"salads","n":"سلطة طحينة","p":25},{"id":"sl3","s":"salads","n":"سلطة زيادى","p":30,"d":"زبادى - خيار مبشور - نعناع"},{"id":"sl4","s":"salads","n":"سلطة بابا غنوج","p":25,"d":"بازنجان مشوى - طحينة - بصل مشوى - توابل"},{"id":"sl5","s":"salads","n":"سلطة كول سلو","p":40,"d":"كرنب مبشور - جزر مبشور - مايونيز - سكر - لبن فريش - عسل"},{"id":"sl6","s":"salads","n":"بنجر أحمر","p":35},{"id":"sl7","s":"salads","n":"طبق سلطة ميكس (٤ أنواع)","p":50},{"id":"sl8","s":"salads","n":"مخلل","p":10},{"id":"pr1","s":"premium","n":"سيزر سالد","p":100,"d":"صدور فراخ جريل - مايونيز - تونة - كابوتشى - عيش كرينو - زعتر"},{"id":"pr2","s":"premium","n":"جريك سالد","p":70,"d":"خس تايوانى - زعتر فريش - فلفل ألوان - جبنة - طماطم شيرى - زيتون - خيار"},{"id":"pr3","s":"premium","n":"شيف سالد","p":90,"d":"فراخ أو لحم مدخن - جبنة رومى - فلفل ألوان - زيتون حلقات - توابل"},{"id":"pr4","s":"premium","n":"فاصوليا حمراء","p":60,"d":"فاصوليا - فلفل ألوان - شبت - فراخ"},{"id":"pr5","s":"premium","n":"ذرة صفراء","p":60,"d":"ذرة صفراء - فلفل ألوان - شبت - بقدونس"},{"id":"pr6","s":"premium","n":"حمص مسبحة","p":60,"d":"حمص - فلفل ألوان - بقدونس مفروم - زيت زيتون - عصير ليمون - بصل مفروم"},{"id":"so1","s":"soups","n":"شورية لسان عصفور","p":15},{"id":"so2","s":"soups","n":"شورية كريمة الفراخ - مشروم","p":50},{"id":"so3","s":"soups","n":"شوربة خضار","p":20},{"id":"so4","s":"soups","n":"شوربة خضار كريمة","p":15},{"id":"ap1","s":"appetizers","n":"٢ سمبوسك لحم","p":30},{"id":"ap2","s":"appetizers","n":"٢ سمبوسك جبنة","p":25},{"id":"ap3","s":"appetizers","n":"٢ كبيبة شامى","p":30},{"id":"ap4","s":"appetizers","n":"ربع كيلو ورق عنب","p":35},{"id":"ap5","s":"appetizers","n":"٢ لحمة باردة","p":70},{"id":"ap6","s":"appetizers","n":"٢ إسبرينج رول لحمة / فراخ","p":35},{"id":"ap7","s":"appetizers","n":"فاتح شهية (٤ ورق عنب - ١ كبيبة - ١ سمبوسك)","p":45},{"id":"ap8","s":"appetizers","n":"١ كيلو محشى مشكل","p":140},{"id":"ap9","s":"appetizers","n":"بطاطس الخيام","p":30},{"id":"gr1","s":"grills","n":"كيلو كباب سادة","p":900},{"id":"gr2","s":"grills","n":"كيلو كفتة سادة","p":500},{"id":"gr3","s":"grills","n":"كيلو كفتة فراخ","p":450},{"id":"gr4","s":"grills","n":"كيلو طرب","p":650},{"id":"gr5","s":"grills","n":"فراخ مشوية","p":260},{"id":"gr6","s":"grills","n":"كيلو كباب + كفتة","p":700},{"id":"gr7","s":"grills","n":"ربع كيلو كباب سادة","p":225},{"id":"gr8","s":"grills","n":"ربع كيلو كباب + كفتة","p":175},{"id":"gr9","s":"grills","n":"ربع كيلو كفتة","p":125},{"id":"gr10","s":"grills","n":"نص فرخة مشوية","p":130},{"id":"gr11","s":"grills","n":"٢ سيخ شيش طاووق","p":130},{"id":"sh1","s":"shaways","n":"شواية الخيام ٤ أفراد","p":800,"d":"فرخة مشوية بالعظم - ربع كفته - ربع طرب - شيش طاووق - كبدة مشوى - شوبليت أرز - شوبليت سلطة - شوبليت شيبسى - عيش مشكل"},{"id":"sh2","s":"shaways","n":"شواية روكيت ٢ فرد","p":450,"d":"نصف مشوية بالعظم - مثن كفته - مثن طرب - شيش طاووق - كبدة مشوى - شوبليت أرز صغير - شوبليت سلطة صغير - شوبليت شيبسى صغير - عيش مشكل"},{"id":"sh3","s":"shaways","n":"شواية ١ فرد","p":270,"d":"ربع فرخة - ٢ كفتة - ١ شيش - ١ طرب - ١ شريحة كبدة"},{"id":"sh4","s":"shaways","n":"رغيف حواوشى","p":50},{"id":"mn1","s":"mains","n":"ميكس جريل مكس","p":300,"d":"٢ كباب - ٢ كفته - ربع فراخ مشوى - قطعة أستيك - خضار سوتيه"},{"id":"mn2","s":"mains","n":"ميكس جريل","p":250,"d":"٢ كباب - ٢ كفته - ربع فراخ مشوى - خضار سوتيه"},{"id":"mn3","s":"mains","n":"تشيكن روول","p":160,"d":"نصف فراخ - فلفل ألوان - كوسة - مشروم - جزر - بصل - خضار سوتيه"},{"id":"mn4","s":"mains","n":"فراخ الأجريك صوص المشروم","p":190,"d":"٢ شريحة فراخ - فلفل ألوان - كريمة لباين - صوص مشروم - خضار سوتيه"},{"id":"mn5","s":"mains","n":"كوردن بلو رول مشوى","p":210,"d":"٢ قطعة صدور فراخ - لحم مدخن - سالمى - جبنة موتزريلا - فلفل ألوان - خضار سوتيه"},{"id":"mn6","s":"mains","n":"أستيك بصوص المشروم","p":210,"d":"٢ قطعة أستيك - صوص مشروم - خضار سوتيه"},{"id":"mn7","s":"mains","n":"حمام كداب","p":160,"d":"نص فراخ - أرز بالخلطة السرية - خضار سوتيه"},{"id":"mn8","s":"mains","n":"بيكاتا بالمشروم","p":220,"d":"شرائح اللحم البتلو - صوص المشروم - خضار سوتيه"},{"id":"mn9","s":"mains","n":"إسكالوب بانيه","p":250,"d":"٢ قطعة إسكالوب من اللحم البتلو - خضار سوتيه"},{"id":"mn10","s":"mains","n":"فاهيتا فراخ","p":160,"d":"صدور فراخ جوليان - فلفل ألوان - بصل - زيتون - صوص الفاهيتا - خضار سوتيه"},{"id":"mn11","s":"mains","n":"فاهيتا لحم","p":180,"d":"لحم جوليان - فلفل ألوان - بصل - زيتون - صوص الفاهيتا - بوم فريت أو خضار سوتيه"},{"id":"mn12","s":"mains","n":"فراخ بانيه","p":130,"d":"٢ قطعة فراخ بانيه بالخلطة السرية - خضار سوتيه"},{"id":"mn13","s":"mains","n":"فراخ بروست","p":130,"d":"شرائح فراخ بصوص الكارى - خضار سوتيه"},{"id":"mn14","s":"mains","n":"تشيكن شيدر","p":170,"d":"شرائح فراخ روستو بالجبنة الشيدر - خضار سوتيه"},{"id":"mn15","s":"mains","n":"تشيكن إيطاليون","p":170,"d":"قطع فراخ بالصوص الأحمر - جبنة موتزريلا - زيتون - خضار سوتيه"},{"id":"tg1","s":"tagines","n":"طاجن خضار باللحمة قطع صغير","p":110},{"id":"tg2","s":"tagines","n":"طاجن خضار باللحمة المفرومة صغير","p":70},{"id":"tg3","s":"tagines","n":"طاجن مسقعة باللحمة المفرومة صغير","p":70},{"id":"tg4","s":"tagines","n":"طاجن مسقعه سادة صغير","p":30},{"id":"tg5","s":"tagines","n":"طاجن خضار سادة","p":30},{"id":"tg6","s":"tagines","n":"طاجن ملوخية","p":35},{"id":"tg7","s":"tagines","n":"طاجن بامية","p":40},{"id":"tg8","s":"tagines","n":"طاجن بطاطس","p":30},{"id":"fs1","s":"fish","n":"طلب سمك فيليه فرايت","p":150},{"id":"fs2","s":"fish","n":"طلب سمك فيليه مشوى","p":200},{"id":"fs3","s":"fish","n":"١ كيلو جمبرى","p":1300},{"id":"fs4","s":"fish","n":"أرز سمك","p":50},{"id":"fs5","s":"fish","n":"أرز جمبرى","p":110},{"id":"fs6","s":"fish","n":"طاجن كاليمارى","p":150},{"id":"fs7","s":"fish","n":"شوربة سى فوود","p":200},{"id":"fs8","s":"fish","n":"سبيط مقلى","p":150},{"id":"fs9","s":"fish","n":"ملوخية بالجمبرى","p":150},{"id":"h1","s":"hot","n":"شاى","p":15},{"id":"h2","s":"hot","n":"نسكافيه","p":25},{"id":"h3","s":"hot","n":"قهوة","p":20},{"id":"h4","s":"hot","n":"إيزيس (كاركاديه - يانسون - نعناع)","p":15},{"id":"h5","s":"hot","n":"شاى بالحليب","p":20},{"id":"h6","s":"hot","n":"كابتشينو","p":25},{"id":"h7","s":"hot","n":"اسبريسو","p":25},{"id":"h8","s":"hot","n":"قهوة فرنساوى","p":25},{"id":"h9","s":"hot","n":"قرفة بالحليب","p":25},{"id":"h10","s":"hot","n":"سحلب بالمكسرات","p":30},{"id":"h11","s":"hot","n":"هوت سيدر","p":25},{"id":"h12","s":"hot","n":"هوت شوكلت","p":30},{"id":"h13","s":"hot","n":"حليب ساخن","p":20},{"id":"h14","s":"hot","n":"كافيه التيـه","p":30},{"id":"h15","s":"hot","n":"زنجبيل بالحليب","p":20},{"id":"c1","s":"cold","n":"كانز (بريل - فريوز)","p":25},{"id":"c2","s":"cold","n":"كانز (كولا - سبرايت - فانتا - شويبس)","p":20},{"id":"c3","s":"cold","n":"عصائر فريش (مانجو - توت برى)","p":30},{"id":"c4","s":"cold","n":"عصائر فريش (كيوى - فراولة)","p":25},{"id":"c5","s":"cold","n":"عصائر فريش (جوافة - برتقال)","p":25},{"id":"c6","s":"cold","n":"عصير ليمون","p":25},{"id":"c7","s":"cold","n":"ليمون بالنعناع - لبن","p":25},{"id":"c8","s":"cold","n":"زيادى بالعسل","p":20},{"id":"c9","s":"cold","n":"عصائر معلبات","p":12},{"id":"c10","s":"cold","n":"مياه معدنية كبيرة","p":13},{"id":"c11","s":"cold","n":"مياه معدنية صغيرة","p":8},{"id":"d1","s":"dessert","n":"٤ قطع رشقى مشكل","p":30},{"id":"d2","s":"dessert","n":"قطعة جاتوه","p":30},{"id":"d3","s":"dessert","n":"أم على بالمكسرات","p":50},{"id":"d4","s":"dessert","n":"كريم كراميل","p":40},{"id":"d5","s":"dessert","n":"بيفت","p":35},{"id":"d6","s":"dessert","n":"رول","p":35}]};
+</script>
+<script>
+(function(){
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbwiHfk6RSGSW14d3kRYeDFGv--Gs4FExiQQlbwcELY6DKKVtkKwTbQbYv0o6EL-oWiP/exec"; /* set after deploy: Apps Script /exec URL */
+  var seed = window.__SEED__;
+  var state = null, current = null;
+
+  function $(s,r){return (r||document).querySelector(s)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+  function money(n){ if(n===""||n==null) return ""; var v=+n; return ar(Number.isInteger(v)?v:v.toFixed(0)); }
+
+  function applySettings(s){
+    if(!s) return;
+    if(s.name) $("#hName").textContent = s.name;
+    document.title = (s.name||"قائمة الطعام") + " — قائمة الطعام";
+    var notes = [];
+    if(s.service) notes.push(s.service);
+    if(s.lastOrder) notes.push(s.lastOrder);
+    if(s.prep) notes.push(s.prep);
+    var box = $("#notes"); box.innerHTML = "";
+    notes.forEach(function(t,i){
+      if(i) box.appendChild(el("b","","•"));
+      box.appendChild(el("span","",t));
+    });
+    var acts = $("#actions"); acts.innerHTML = "";
+    if(s.phone){ acts.appendChild(link("tel:"+String(s.phone).replace(/\s+/g,""),"اتصل بالاستقبال",false)); }
+    if(s.whatsapp){
+      var w = String(s.whatsapp).replace(/\D/g,"");
+      acts.appendChild(link("https://wa.me/"+w,"اطلب على واتساب",true));
+    }
+    if(acts.children.length){ acts.hidden=false; document.body.classList.add("has-actions"); }
+    if(s.updated){ $("#updated").textContent = "آخر تحديث: " + s.updated; }
+  }
+  function link(href,label,wa){
+    var a=document.createElement("a"); a.href=href; if(wa) a.className="wa";
+    a.rel="noopener";
+    a.innerHTML = (wa
+      ? '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>');
+    var t=document.createElement("span"); t.textContent=label; a.appendChild(t);
+    return a;
+  }
+
+  function render(data){
+    state = data;
+    var menu = $("#menu"), cats = $("#cats");
+    menu.innerHTML = ""; cats.innerHTML = "";
+    var sections = data.sections||[], items = data.items||[];
+    var bySec = {};
+    items.forEach(function(it){ (bySec[it.s] = bySec[it.s]||[]).push(it); });
+
+    sections.forEach(function(sec){
+      if(!bySec[sec.id] || !bySec[sec.id].length) return;
+      var chip = el("button","chip",sec.title.replace(/\u0640+/g,""));
+      chip.type="button"; chip.dataset.go = sec.id;
+      cats.appendChild(chip);
+
+      var s = el("section","sec"); s.id = "sec-"+sec.id;
+      var head = el("div","sec-head");
+      head.appendChild(el("h2","",sec.title));
+      var orn = el("div","orn"); orn.setAttribute("aria-hidden","true");
+      orn.appendChild(el("span")); orn.appendChild(el("i")); orn.appendChild(el("span"));
+      head.appendChild(orn);
+      if(sec.cols && sec.cols.length>1) head.appendChild(el("p","note","الأسعار: "+sec.cols.join(" / ")));
+      s.appendChild(head);
+
+      if(sec.img){
+        var ph = el("figure","photo");
+        var im = document.createElement("img");
+        im.src = sec.img+".jpg"; im.alt = sec.title; im.loading="lazy"; im.decoding="async";
+        im.width=760; im.height=428;
+        ph.appendChild(im); s.appendChild(ph);
+      }
+
+      var ul = el("ul","items");
+      bySec[sec.id].forEach(function(it){
+        var li = el("li","item");
+        var line = el("div","line");
+        line.appendChild(el("span","nm",it.n));
+        line.appendChild(el("span","lead"));
+        var pr = el("span","pr");
+        pr.appendChild(document.createTextNode(money(it.p)));
+        if(it.p2!=null && it.p2!==""){ pr.appendChild(el("small","","/ "+money(it.p2))); }
+        line.appendChild(pr);
+        li.appendChild(line);
+        if(it.d){ li.appendChild(el("p","ds",it.d)); }
+        ul.appendChild(li);
+      });
+      s.appendChild(ul);
+      menu.appendChild(s);
+    });
+
+    if(!sections.length){ menu.appendChild(el("p","note","لا توجد أصناف بعد.")); }
+    spy();
+  }
+
+  /* ---- category bar: click + scroll spy ---- */
+  function go(id){
+    var s = document.getElementById("sec-"+id); if(!s) return;
+    var top = s.getBoundingClientRect().top + window.pageYOffset - 58;
+    window.scrollTo({top:top,behavior:"smooth"});
+  }
+  document.addEventListener("click",function(e){
+    var b = e.target.closest("[data-go]"); if(!b) return;
+    go(b.dataset.go);
+  });
+  var spyTimer=null, lock=false;
+  function spy(){
+    var chips = [].slice.call(document.querySelectorAll(".chip"));
+    if(!chips.length) return;
+    function update(){
+      var y = window.pageYOffset + 90, active = chips[0];
+      chips.forEach(function(c){
+        var s = document.getElementById("sec-"+c.dataset.go);
+        if(s && s.offsetTop <= y) active = c;
+      });
+      chips.forEach(function(c){ c.setAttribute("aria-current", c===active ? "true":"false"); });
+      if(active && !lock){
+        var sc = $("#cats"); var r = active.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+        if(r.left < sr.left+10 || r.right > sr.right-10){ sc.scrollLeft += (r.left - sr.left) - 60; }
+      }
+    }
+    window.addEventListener("scroll",function(){
+      if(spyTimer) return; spyTimer = setTimeout(function(){spyTimer=null;update()},120);
+    },{passive:true});
+    update();
+  }
+
+  /* ---- data ---- */
+  function boot(){
+    if(seed){ applySettings(seed.hotel||seed.settings); render(seed); }
+    else { $("#menu").innerHTML = '<div class="skel" style="margin:40px 0"></div>'; }
+    if(!API) return;
+    load();
+  }
+  function load(){
+    var url = API + (API.indexOf("?")<0?"?":"&") + "action=menu&t=" + Date.now();
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var to = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 9000);
+    fetch(url,{credentials:"omit",cache:"no-store",signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        clearTimeout(to);
+        if(!res || !res.ok || !res.data) return;
+        var d = res.data;
+        if(!d.configured) return;
+        applySettings(d.settings||d.hotel);
+        render(d);
+      })
+      .catch(function(){ clearTimeout(to); });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
